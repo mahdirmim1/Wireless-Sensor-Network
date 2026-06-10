@@ -1,0 +1,15 @@
+Serial terminal demo commands:
+get-led
+set-led 7
+get-led
+set-led 0
+get-voltage
+get-temp
+get-channel
+get-tx-power
+get-stats
+set-led 3 7
+set-led 3 0
+
+TCP gateway test command (PowerShell):
+python3 -c "import socket,time; s=socket.create_connection(('127.0.0.1',5000)); print(s.recv(4096).decode()); s.sendall(b'get-temp\n'); time.sleep(5); print(s.recv(4096).decode()); s.close()"
